@@ -1,0 +1,36 @@
+DOLORES AR - Como ejecutarlo (Windows)
+
+1. Descomprime el ZIP (no lo ejecutes desde dentro del ZIP).
+2. Doble clic en ejecutar.bat
+3. Si pregunta el dispositivo, elige tu telefono o Chrome.
+4. En la app toca "Modo demo (salon de clases)" y ARRASTRA el deslizador "Gira".
+
+Mac/Linux, en la terminal dentro de la carpeta:
+  flutter create --platforms=android,ios,web --project-name dolores_ar .
+  rm test/widget_test.dart
+  cp config/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+  flutter test && flutter run
+iPhone: agrega en ios/Runner/Info.plist los textos del paso 0.4 del manual.
+
+Telefono Android: activa "Opciones de desarrollador" > "Depuracion USB".
+Sin telefono: elige Chrome (modo demo). El GPS, la brujula y la RA sobre el
+piso necesitan telefono.
+
+Si algo falla:
+- "requires symlink support": activa el Modo de desarrollador
+  (Win + R, ms-settings:developers).
+- Error de versiones en "pub get":
+  flutter pub add camera geolocator flutter_compass model_viewer_plus
+- Error de "minSdk": en android/app/build.gradle(.kts) pon minSdk = 24
+- Modelo 3D en blanco en Chrome: en web/index.html, antes de </head>, agrega
+  <script type="module" src="./assets/packages/model_viewer_plus/assets/model-viewer.min.js" defer></script>
+
+Pendiente a mano (Ronda 9, en campo): corregir las coordenadas de
+lib/dominio/catalogo.dart parandote en cada lugar.
+
+Cambios respecto al manual:
+- Se agregaron los emojis (en el PDF salen en blanco).
+- Retos de las rondas 1, 2 y 4 resueltos, con sus pruebas.
+- Aviso de seguridad y privacidad en el inicio (Ronda 9).
+- La lista de lugares se actualiza al regresar a ella.
+- Boton de regresar en la pantalla de RA.
